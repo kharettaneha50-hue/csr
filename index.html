@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crime Scene Reconstruction Hub — interactive forensic education platform.">
+    <title>Crime Scene Reconstruction Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo"><span class="logo-icon">🔍</span><span class="logo-text">CSR<span
+                        class="accent">Hub</span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#form-section" class="nav-link">Report</a></li>
+                <li><a href="#evidence" class="nav-link">Evidence</a></li>
+                <li><a href="#reconstruction" class="nav-link">Reconstruct</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger"
+                aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <p class="hero-tag">Interactive Forensic Platform</p>
+            <h1 class="hero-title">Crime Scene<br><span class="accent">Reconstruction</span> Hub</h1>
+            <p class="hero-desc">Document crime scenes, analyse evidence, walk through step-by-step reconstructions, and
+                test your forensic knowledge — all in one place.</p>
+            <div class="hero-buttons">
+                <a href="#form-section" class="btn btn-primary">Start Report</a>
+                <a href="#evidence" class="btn btn-outline">Explore Evidence</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-number" data-target="1240">0</span><span class="stat-label">Cases
+                        Logged</span></div>
+                <div class="stat"><span class="stat-number" data-target="5800">0</span><span class="stat-label">Evidence
+                        Items</span></div>
+                <div class="stat"><span class="stat-number" data-target="97">0</span><span class="stat-label">Accuracy
+                        %</span></div>
+            </div>
+        </div>
+        <div class="scroll-indicator"><span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Crime Scene Report Form -->
+    <section id="form-section" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">01 / Report</span>
+                <h2 class="section-title">Crime Scene <span class="accent">Details</span></h2>
+                <p class="section-desc">Fill in the form below to log a new crime scene report.</p>
+            </div>
+            <form id="crimeForm" class="glass-card form-grid" autocomplete="off">
+                <div class="form-group"><label for="caseId">Case ID</label><input type="text" id="caseId"
+                        placeholder="e.g. CSR-2026-0042" required></div>
+                <div class="form-group"><label for="caseDate">Date &amp; Time</label><input type="datetime-local"
+                        id="caseDate" required></div>
+                <div class="form-group"><label for="location">Location</label><input type="text" id="location"
+                        placeholder="Crime scene address" required></div>
+                <div class="form-group"><label for="crimeType">Crime Type</label>
+                    <select id="crimeType" required>
+                        <option value="" disabled selected>Select type</option>
+                        <option>Homicide</option>
+                        <option>Burglary</option>
+                        <option>Assault</option>
+                        <option>Arson</option>
+                        <option>Robbery</option>
+                        <option>Cybercrime</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group"><label for="officer">Lead Investigator</label><input type="text" id="officer"
+                        placeholder="Officer name" required></div>
+                <div class="form-group"><label for="victims">No. of Victims</label><input type="number" id="victims"
+                        min="0" placeholder="0" required></div>
+                <div class="form-group full-width"><label for="description">Scene Description</label><textarea
+                        id="description" rows="4" placeholder="Describe the crime scene in detail…" required></textarea>
+                </div>
+                <div class="form-group full-width"><label for="evidenceNotes">Initial Evidence Notes</label><textarea
+                        id="evidenceNotes" rows="3" placeholder="List any evidence observed…"></textarea></div>
+                <div class="form-actions full-width">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Submit Report</button>
+                    <button type="reset" class="btn btn-outline" id="resetBtn">Clear Form</button>
+                </div>
+            </form>
+            <div id="submittedReports" class="submitted-reports" style="display:none;">
+                <h3 class="sub-title">Submitted Reports</h3>
+                <div id="reportsList" class="reports-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evidence Analysis -->
+    <section id="evidence" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">02 / Analyse</span>
+                <h2 class="section-title">Evidence <span class="accent">Analysis</span></h2>
+                <p class="section-desc">Explore forensic evidence categories and learn how each contributes to solving a
+                    case.</p>
+            </div>
+            <div class="evidence-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="physical">Physical</button>
+                <button class="filter-btn" data-filter="biological">Biological</button>
+                <button class="filter-btn" data-filter="digital">Digital</button>
+                <button class="filter-btn" data-filter="trace">Trace</button>
+            </div>
+            <div class="evidence-grid" id="evidenceGrid">
+                <div class="evidence-card" data-category="physical">
+                    <div class="card-icon">🔫</div>
+                    <h3>Firearms &amp; Ballistics</h3>
+                    <p>Bullets, casings, and gunshot residue analysis to determine weapon type and trajectory.</p><span
+                        class="card-tag">Physical</span>
+                </div>
+                <div class="evidence-card" data-category="physical">
+                    <div class="card-icon">👣</div>
+                    <h3>Footprint Analysis</h3>
+                    <p>Impression evidence from shoes and bare feet to identify suspects and movement.</p><span
+                        class="card-tag">Physical</span>
+                </div>
+                <div class="evidence-card" data-category="physical">
+                    <div class="card-icon">🔑</div>
+                    <h3>Tool Marks</h3>
+                    <p>Scratches and impressions left by tools during forced entry or tampering.</p><span
+                        class="card-tag">Physical</span>
+                </div>
+                <div class="evidence-card" data-category="biological">
+                    <div class="card-icon">🧬</div>
+                    <h3>DNA Profiling</h3>
+                    <p>Extraction and comparison of DNA from blood, saliva, hair, or skin cells.</p><span
+                        class="card-tag">Biological</span>
+                </div>
+                <div class="evidence-card" data-category="biological">
+                    <div class="card-icon">🩸</div>
+                    <h3>Blood Spatter</h3>
+                    <p>Pattern analysis of bloodstains to determine position and actions during the crime.</p><span
+                        class="card-tag">Biological</span>
+                </div>
+                <div class="evidence-card" data-category="biological">
+                    <div class="card-icon">🦷</div>
+                    <h3>Odontology</h3>
+                    <p>Dental records and bite marks for victim identification and suspect matching.</p><span
+                        class="card-tag">Biological</span>
+                </div>
+                <div class="evidence-card" data-category="digital">
+                    <div class="card-icon">💻</div>
+                    <h3>Digital Forensics</h3>
+                    <p>Data recovery from computers, phones, and storage devices.</p><span
+                        class="card-tag">Digital</span>
+                </div>
+                <div class="evidence-card" data-category="digital">
+                    <div class="card-icon">📹</div>
+                    <h3>CCTV &amp; Surveillance</h3>
+                    <p>Video footage analysis, facial recognition, and timeline verification.</p><span
+                        class="card-tag">Digital</span>
+                </div>
+                <div class="evidence-card" data-category="trace">
+                    <div class="card-icon">🧪</div>
+                    <h3>Chemical Analysis</h3>
+                    <p>Identification of unknown substances, poisons, accelerants through lab testing.</p><span
+                        class="card-tag">Trace</span>
+                </div>
+                <div class="evidence-card" data-category="trace">
+                    <div class="card-icon">🖐️</div>
+                    <h3>Fingerprint Matching</h3>
+                    <p>Latent, patent, and plastic prints compared against databases like AFIS.</p><span
+                        class="card-tag">Trace</span>
+                </div>
+                <div class="evidence-card" data-category="trace">
+                    <div class="card-icon">🔬</div>
+                    <h3>Fiber &amp; Hair</h3>
+                    <p>Microscopic examination of fibers, hair, and textile fragments.</p><span
+                        class="card-tag">Trace</span>
+                </div>
+                <div class="evidence-card" data-category="digital">
+                    <div class="card-icon">📍</div>
+                    <h3>Geolocation Data</h3>
+                    <p>GPS logs, cell tower pings, and Wi-Fi connections tracing suspect movements.</p><span
+                        class="card-tag">Digital</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reconstruction Timeline -->
+    <section id="reconstruction" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">03 / Reconstruct</span>
+                <h2 class="section-title">Step-by-Step <span class="accent">Reconstruction</span></h2>
+                <p class="section-desc">Follow the standard forensic workflow from securing the scene to court
+                    presentation.</p>
+            </div>
+            <div class="timeline" id="timeline">
+                <div class="timeline-item" data-step="1">
+                    <div class="timeline-marker"><span>1</span></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Secure the Scene</h3>
+                        <p>Establish a perimeter with barrier tape. Restrict access to authorised personnel. Log every
+                            person entering or exiting.</p>
+                        <ul class="checklist">
+                            <li>Set up inner and outer cordons</li>
+                            <li>Post officers at access points</li>
+                            <li>Begin scene entry log</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-step="2">
+                    <div class="timeline-marker"><span>2</span></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Preliminary Survey</h3>
+                        <p>Walk-through for overview. Note environmental conditions, hazards, and obvious evidence
+                            locations.</p>
+                        <ul class="checklist">
+                            <li>Record weather and lighting</li>
+                            <li>Identify entry/exit points</li>
+                            <li>Note transient evidence</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-step="3">
+                    <div class="timeline-marker"><span>3</span></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Document the Scene</h3>
+                        <p>Comprehensive photographs, sketches, and video with measurement tools for spatial accuracy.
+                        </p>
+                        <ul class="checklist">
+                            <li>Overall, mid-range, close-up photos</li>
+                            <li>Create a rough sketch with measurements</li>
+                            <li>Record continuous video walkthrough</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-step="4">
+                    <div class="timeline-marker"><span>4</span></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Collect Evidence</h3>
+                        <p>Systematically collect, label, and package each piece following chain-of-custody protocols.
+                        </p>
+                        <ul class="checklist">
+                            <li>Appropriate tools per evidence type</li>
+                            <li>Label with case ID, date, initials</li>
+                            <li>Seal and sign evidence bags</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-step="5">
+                    <div class="timeline-marker"><span>5</span></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Process &amp; Analyse</h3>
+                        <p>Submit to forensic labs. Conduct fingerprint, DNA, ballistic, and toxicology analyses.</p>
+                        <ul class="checklist">
+                            <li>Maintain chain-of-custody docs</li>
+                            <li>Run samples through databases</li>
+                            <li>Cross-reference with witness statements</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-step="6">
+                    <div class="timeline-marker"><span>6</span></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Reconstruct Events</h3>
+                        <p>Piece together the sequence of events using evidence, analysis, and testimony.</p>
+                        <ul class="checklist">
+                            <li>Build chronological timeline</li>
+                            <li>Map suspect and victim movements</li>
+                            <li>Identify inconsistencies and gaps</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-step="7">
+                    <div class="timeline-marker"><span>7</span></div>
+                    <div class="timeline-content glass-card">
+                        <h3>Report &amp; Present</h3>
+                        <p>Compile findings into a formal report. Prepare visual aids and testimony for court.</p>
+                        <ul class="checklist">
+                            <li>Write comprehensive case report</li>
+                            <li>Create visual reconstructions</li>
+                            <li>Rehearse expert testimony</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">04 / Quiz</span>
+                <h2 class="section-title">Test Your <span class="accent">Knowledge</span></h2>
+                <p class="section-desc">Answer forensic science questions to gauge your CSI expertise.</p>
+            </div>
+            <div class="quiz-container glass-card" id="quizContainer">
+                <div id="quizStart" class="quiz-start">
+                    <div class="quiz-start-icon">🧠</div>
+                    <h3>Forensic Science Quiz</h3>
+                    <p>10 questions on crime scene procedures, evidence types, and forensic techniques.</p>
+                    <button class="btn btn-primary" id="startQuizBtn">Begin Quiz</button>
+                </div>
+                <div id="quizQuestion" class="quiz-question" style="display:none;">
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" id="quizProgressBar"></div>
+                    </div>
+                    <p class="quiz-counter" id="quizCounter">Question 1 / 10</p>
+                    <h3 class="quiz-q" id="quizQ"></h3>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <button class="btn btn-primary" id="nextQuizBtn" disabled>Next Question</button>
+                </div>
+                <div id="quizResult" class="quiz-result" style="display:none;">
+                    <div class="result-circle" id="resultCircle">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" class="bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="fg" id="resultArc"></circle>
+                        </svg>
+                        <span class="result-pct" id="resultPct">0%</span>
+                    </div>
+                    <h3 id="resultMsg">Great job!</h3>
+                    <p id="resultDetail"></p>
+                    <button class="btn btn-primary" id="retryQuizBtn">Retry Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand"><span class="logo-icon">🔍</span><span class="logo-text">CSR<span
+                        class="accent">Hub</span></span>
+                <p>An interactive forensic education platform for crime scene reconstruction.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4><a href="#home">Home</a><a href="#form-section">Report</a><a
+                    href="#evidence">Evidence</a><a href="#reconstruction">Reconstruct</a><a href="#quiz">Quiz</a>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4><a href="#">Forensic Glossary</a><a href="#">Case Studies</a><a href="#">Lab
+                    Protocols</a><a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Crime Scene Reconstruction Hub. Educational purposes only.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    <!-- Chatbase Iframe Chatbot -->
+    <div id="chatbot-widget">
+        <button id="chatbot-toggle" aria-label="Open chat assistant" title="Chat with AI Assistant">
+            <svg id="chat-icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <svg id="chat-icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                style="display:none;">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+        <div id="chatbot-panel">
+            <div id="chatbot-header">
+                <span class="cb-title">AI Forensic Assistant</span>
+                <button id="cb-close-btn" class="cb-close-x" title="Close chat" aria-label="Close chat">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div id="chatbot-body">
+                <iframe src="https://www.chatbase.co/chatbot-iframe/K-yfnoYYZI8CYCZ2Ug9-7" title="AI Forensic Assistant"
+                    width="100%" height="100%" frameborder="0" allow="microphone">
+                </iframe>
+            </div>
+        </div>
+    </div>
+    <style>
+        #chatbot-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        #chatbot-panel {
+            width: 370px;
+            height: min(560px, calc(100vh - 110px));
+            border-radius: 18px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            background: #0f1117;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.07);
+            animation: cbIn 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+        }
+
+        #chatbot-panel.open {
+            display: flex;
+        }
+
+        #chatbot-panel.minimized #chatbot-body {
+            display: none;
+        }
+
+        @keyframes cbIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        #chatbot-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: #1a1d27;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px 18px 0 0;
+            flex-shrink: 0;
+        }
+
+        .cb-title {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.3px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cb-close-x {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 6px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .cb-close-x:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        #chatbot-body {
+            flex: 1;
+            overflow: hidden;
+            border-radius: 0 0 18px 18px;
+        }
+
+        #chatbot-body iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        #chatbot-toggle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(0, 212, 255, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        #chatbot-toggle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 26px rgba(0, 212, 255, 0.6);
+        }
+
+        @media (max-width: 480px) {
+            #chatbot-panel {
+                width: calc(100vw - 32px);
+                height: min(520px, calc(100vh - 100px));
+            }
+        }
+    </style>
+    <script>
+        (function () {
+            const toggle = document.getElementById('chatbot-toggle');
+            const panel = document.getElementById('chatbot-panel');
+            const iconOpen = document.getElementById('chat-icon-open');
+            const iconClose = document.getElementById('chat-icon-close');
+            const closeBtn = document.getElementById('cb-close-btn');
+            function openPanel() {
+                panel.classList.add('open');
+                iconOpen.style.display = 'none';
+                iconClose.style.display = 'block';
+            }
+            function closePanel() {
+                panel.classList.remove('open');
+                iconOpen.style.display = 'block';
+                iconClose.style.display = 'none';
+            }
+            toggle.addEventListener('click', function () {
+                panel.classList.contains('open') ? closePanel() : openPanel();
+            });
+            closeBtn.addEventListener('click', closePanel);
+        })();
+    </script>
+</body>
+
+</html>
